@@ -11,14 +11,16 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private float _moveSpeed;
     [SerializeField] private float _rotateSpeed;
-    [SerializeField] private Animator _animator;
+    // [SerializeField] private Animator _animator;
 
     private CharacterController _moveController;
+    private Vector3 _startPosition;
     private bool _isRunning;
 
     private void Start()
     {
         _moveController = GetComponent<CharacterController>();
+        _startPosition = transform.position;
     }
 
     public void Update()
@@ -38,8 +40,6 @@ public class PlayerMovement : MonoBehaviour
 			
             Rotate(direction);
         }
-
-        ProcessAnimator();
     }
     
     private Vector3 GetMovementInput()
@@ -55,10 +55,5 @@ public class PlayerMovement : MonoBehaviour
 
         Quaternion rotate = Quaternion.LookRotation(direction);
         transform.rotation = Quaternion.RotateTowards(transform.rotation, rotate, speed);
-    }
-
-    private void ProcessAnimator()
-    {
-        _animator?.SetBool(IsRunTriggerName, _isRunning);
     }
 }
