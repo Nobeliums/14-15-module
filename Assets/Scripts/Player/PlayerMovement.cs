@@ -3,57 +3,38 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement
 {
-    private const string HorizontalAxesName = "Horizontal";
-    private const string VerticalAxesName = "Vertical";
-    private const string IsRunTriggerName = "IsRun";
-
-    [SerializeField] private float _moveSpeed;
-    [SerializeField] private float _rotateSpeed;
-    // [SerializeField] private Animator _animator;
+    private float _rotateSpeed;
+    private Transform _playerTransform;
 
     private CharacterController _moveController;
-    private Vector3 _startPosition;
     private bool _isRunning;
 
-    private void Start()
+    public PlayerMovement(CharacterController controller, float rotateSpeed, Transform playerTransform)
     {
-        _moveController = GetComponent<CharacterController>();
-        _startPosition = transform.position;
+        _moveController = controller;
+        _rotateSpeed = rotateSpeed;
+        _playerTransform = playerTransform;
     }
 
-    public void Update()
-    {
-        Vector3 moveDirection = GetMovementInput();
-
-        Move(moveDirection);
-    }
-
-    private void Move(Vector3 direction)
+    public void Move(Vector3 direction, float speed)
     {
         _isRunning = direction != Vector3.zero;
 
         if (_isRunning)
         {
-            _moveController.Move(direction * _moveSpeed * Time.deltaTime);
+            _moveController.Move(direction * speed * Time.deltaTime);
 			
             Rotate(direction);
         }
     }
-    
-    private Vector3 GetMovementInput()
-    {
-        Vector3 input = new Vector3(Input.GetAxisRaw(HorizontalAxesName), 0, Input.GetAxisRaw(VerticalAxesName));
-
-        return input;
-    }
 
     private void Rotate(Vector3 direction)
     {
-        var speed = _rotateSpeed * Time.deltaTime;
+        float speed = _rotateSpeed * Time.deltaTime;
 
         Quaternion rotate = Quaternion.LookRotation(direction);
-        transform.rotation = Quaternion.RotateTowards(transform.rotation, rotate, speed);
+        _playerTransform.rotation = Quaternion.RotateTowards(_playerTransform.rotation, rotate, speed);
     }
 }
