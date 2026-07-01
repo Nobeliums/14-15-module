@@ -5,10 +5,11 @@ namespace Collectables
 	public class SpeedPotion : Collectable
 	{
 		[SerializeField] private float _speedBonus;
-		public override void UseTo(PlayerController player)
+		protected override void Use(GameObject entity)
 		{
-			player.AddSpeedBonus(_speedBonus);
-			base.UseTo(player);
+			PlayerController player = GetPlayerEntity(entity);
+			
+			player.Mover.AddSpeedBonus(_speedBonus);
 		}
 	}
 }

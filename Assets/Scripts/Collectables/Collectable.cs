@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public abstract class Collectable : MonoBehaviour
 {
@@ -37,10 +38,15 @@ public abstract class Collectable : MonoBehaviour
 			Destroy(gameObject);
 	}
 
-	public virtual void UseTo(PlayerController player)
+	public void UseTo(GameObject entity)
 	{
 		ProcessUseEffect();
+		Use(entity);
 	}
+
+	protected abstract void Use(GameObject entity);
+
+	protected PlayerController GetPlayerEntity(GameObject entity) => entity.GetComponent<PlayerController>();
 
 	private void ProcessUseEffect()
 	{

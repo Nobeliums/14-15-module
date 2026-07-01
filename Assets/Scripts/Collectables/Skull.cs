@@ -12,8 +12,10 @@ namespace Collectables
 		private Vector3 _fireDirection;
 		private Timer _timer;
 
-		public override void UseTo(PlayerController player)
+		protected override void Use(GameObject entity)
 		{
+			PlayerController player = GetPlayerEntity(entity);
+
 			_timer = new Timer(_lauchLifeTime);
 			_fireDirection = player.transform.forward.normalized;
 			_isLauched = true;

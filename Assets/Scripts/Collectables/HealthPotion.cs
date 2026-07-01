@@ -6,11 +6,11 @@ namespace Collectables
 	{
 		[SerializeField] private int _healCount;
 
-		public override void UseTo(PlayerController player)
+		protected override void Use(GameObject entity)
 		{
-			player.AddHealth(_healCount);
+			PlayerController player = GetPlayerEntity(entity);
 
-			base.UseTo(player);
+			player.Health.AddHeal(_healCount);
 		}
 	}
 }
